@@ -49,7 +49,11 @@ namespace jqb_compat {
 #include <cstdint>
 #include <functional>
 
-#define __weak __attribute__((weak))
+#ifdef _MSC_VER
+    #define __weak   /* MSVC: weak symbols emulated via /alternatename in Core.cpp */
+#else
+    #define __weak __attribute__((weak))
+#endif
 
 class Core {
     public:
@@ -69,6 +73,7 @@ extern "C" {
 void init();
 void setup();
 void loop();
+void cleanup();
 
 #ifdef __cplusplus
 }

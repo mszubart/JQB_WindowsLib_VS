@@ -1,0 +1,6 @@
+{
+    "name": "jqb-windowslib",
+    "version": "1.0.0",
+    "description": "C++ library for building native Windows desktop applications with WinAPI",
+    "dependencies": []
+}

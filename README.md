@@ -2,11 +2,13 @@
 
 **C++ library for building native Windows desktop applications (WinAPI) with Arduino-like programming style.**
 
+**Note**: This forkexists only to change build system from PlatformIO to VCPKG + CMake and make it work with Visual Studio 2026
+
 [![License: GPL-3.0](https://img.shields.io/badge/License-GPL--3.0-blue.svg)](https://www.gnu.org/licenses/gpl-3.0)
 [![Platform: Windows](https://img.shields.io/badge/Platform-Windows-0078d7.svg)]()
-[![Build: PlatformIO](https://img.shields.io/badge/Build-PlatformIO-orange.svg)](https://platformio.org/)
-
+[![Build: PlatformIO](https://img.shields.io/badge/Build-PlatformIO-orange.svg)](https://platformio.org/)🢚[![Build: VisualStudio](https://img.shields.io/badge/Visual%20Studio-8A2BE2)]()[![Build: VCPKG](https://img.shields.io/badge/on-vcpkg-blue.svg)]()[![Build: CMake](https://img.shields.io/badge/CMake-064F8C?logo=cmake&logoColor=fff)]()
 ---
+
 
 ## Table of Contents
 

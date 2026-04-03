@@ -8,6 +8,13 @@
 #include <numeric>
 #include <cmath> // Dodaję nagłówek cmath dla funkcji fabs
 
+// Portable snwprintf: swprintf_s on MSVC, _snwprintf on GCC/MinGW
+#ifdef _MSC_VER
+    #define JQB_SNWPRINTF(buf, count, fmt, ...) swprintf_s(buf, count, fmt, __VA_ARGS__)
+#else
+    #define JQB_SNWPRINTF(buf, count, fmt, ...) _snwprintf(buf, count, fmt, __VA_ARGS__)
+#endif
+
 // Inicjalizacja statycznej zmiennej
 int Chart::s_nextId = 5000;
 
@@ -354,7 +361,7 @@ void Chart::drawAxes(HDC hdc, const RECT& rect) {
         
         // Formatowanie etykiety
         wchar_t label[32];
-        _snwprintf(label, 32, L"%.2f", value);
+        JQB_SNWPRINTF(label, 32, L"%.2f", value);
         
         RECT labelRect = {rect.left, y - 8, rect.left + 48, y + 8};
         DrawTextW(hdc, label, -1, &labelRect, DT_RIGHT | DT_VCENTER | DT_SINGLELINE);
@@ -371,15 +378,15 @@ void Chart::drawAxes(HDC hdc, const RECT& rect) {
         // Formatowanie etykiety czasu
         wchar_t label[32];
         if (timeSec < 0.0005)
-            _snwprintf(label, 32, L"0");
+            JQB_SNWPRINTF(label, 32, L"0");
         else if (m_timeWindowSec < 0.01)
-            _snwprintf(label, 32, L"-%.1fms", timeSec * 1000.0);
+            JQB_SNWPRINTF(label, 32, L"-%.1fms", timeSec * 1000.0);
         else if (m_timeWindowSec < 0.1)
-            _snwprintf(label, 32, L"-%.0fms", timeSec * 1000.0);
+            JQB_SNWPRINTF(label, 32, L"-%.0fms", timeSec * 1000.0);
         else if (m_timeWindowSec <= 5.0)
-            _snwprintf(label, 32, L"-%.2fs", timeSec);
+            JQB_SNWPRINTF(label, 32, L"-%.2fs", timeSec);
         else
-            _snwprintf(label, 32, L"-%ds", (int)timeSec);
+            JQB_SNWPRINTF(label, 32, L"-%ds", (int)timeSec);
         
         RECT labelRect = {x - 20, rect.bottom - 20, x + 20, rect.bottom};
         DrawTextW(hdc, label, -1, &labelRect, DT_CENTER | DT_TOP | DT_SINGLELINE);

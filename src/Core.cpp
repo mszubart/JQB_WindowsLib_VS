@@ -21,6 +21,7 @@ int WINAPI wWinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPWSTR lpCmdLi
     while (true) {
         while (PeekMessageW(&msg, NULL, 0, 0, PM_REMOVE)) {
             if (msg.message == WM_QUIT) {
+                cleanup();
                 return (int)msg.wParam;
             }
             TranslateMessage(&msg);
@@ -33,6 +34,20 @@ int WINAPI wWinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPWSTR lpCmdLi
     return (int)msg.wParam;
 }
 
+#ifdef _MSC_VER
+/* MSVC weak-symbol emulation: if the application defines init/setup/loop,
+   the linker picks those; otherwise it falls back to these defaults.       */
+extern "C" void jqb_default_init(void)  {}
+extern "C" void jqb_default_setup(void) {}
+extern "C" void jqb_default_loop(void)  {}
+extern "C" void jqb_default_cleanup(void) {}
+#pragma comment(linker, "/alternatename:init=jqb_default_init")
+#pragma comment(linker, "/alternatename:setup=jqb_default_setup")
+#pragma comment(linker, "/alternatename:loop=jqb_default_loop")
+#pragma comment(linker, "/alternatename:cleanup=jqb_default_cleanup")
+#else
 __weak void init() {}
 __weak void setup() {}
 __weak void loop() {}
+__weak void cleanup() {}
+#endif

@@ -4,11 +4,19 @@
 .piolibdeps/
 
 # IDE / Editor
+.vs/
 .vscode/
 .idea/
 *.swp
 *.swo
 *~
+
+# CMake
+cmake/
+build/
+build-shared/
+out/
+
 
 # Build artifacts
 *.o
